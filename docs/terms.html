@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MedicalCareMate Terms of Use</title>
+  <meta name="description" content="MedicalCareMate terms of use.">
+  <link rel="canonical" href="https://medicalcaremate-app.newtree.tech/terms.html">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3efe7;
+      --surface: rgba(255, 252, 246, 0.82);
+      --surface-strong: rgba(255, 252, 246, 0.95);
+      --line: rgba(29, 52, 60, 0.12);
+      --text: #163139;
+      --muted: #53676b;
+      --accent: #0d7c86;
+      --accent-strong: #0b6570;
+      --accent-soft: rgba(13, 124, 134, 0.12);
+      --shadow: 0 18px 50px rgba(22, 49, 57, 0.08);
+      --radius-lg: 28px;
+      --content-width: 1040px;
+      --body-font: "Instrument Sans", "Avenir Next", "Segoe UI", sans-serif;
+      --display-font: "Iowan Old Style", "Palatino Linotype", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--body-font);
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(13, 124, 134, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(154, 119, 71, 0.10), transparent 28%),
+        linear-gradient(180deg, #f7f2e9 0%, #f0ebe1 100%);
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(calc(100% - 32px), var(--content-width));
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: rgba(243, 239, 231, 0.72);
+      border-bottom: 1px solid rgba(29, 52, 60, 0.08);
+    }
+
+    .site-header .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand-mark {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background:
+        radial-gradient(circle at 30% 30%, #3cc1cc, #0d7c86 65%, #163139 100%);
+      box-shadow: 0 0 0 8px rgba(13, 124, 134, 0.1);
+    }
+
+    .nav-row,
+    .nav-links,
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a,
+    .lang-switch button {
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.58);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      text-decoration: none;
+      font: inherit;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .lang-switch button:hover,
+    .nav-links a:focus-visible,
+    .lang-switch button:focus-visible {
+      transform: translateY(-1px);
+      border-color: rgba(13, 124, 134, 0.34);
+      background: rgba(255, 255, 255, 0.82);
+      outline: none;
+    }
+
+    .lang-switch button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    main {
+      padding: 38px 0 70px;
+    }
+
+    .hero,
+    .terms,
+    .footer-panel {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      padding: 28px;
+    }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: var(--display-font);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 4.2rem);
+      line-height: 0.98;
+      max-width: 12ch;
+    }
+
+    .hero p,
+    .terms p,
+    .terms li,
+    .footer-panel p {
+      color: var(--muted);
+      line-height: 1.72;
+    }
+
+    .meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .meta span {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid var(--line);
+    }
+
+    .language-panel {
+      display: none;
+    }
+
+    .language-panel.is-active {
+      display: block;
+      animation: fadeUp 220ms ease;
+    }
+
+    .terms {
+      display: grid;
+      gap: 18px;
+      background: var(--surface-strong);
+    }
+
+    .terms section {
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .terms section:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .terms ul {
+      margin: 12px 0 0;
+      padding-left: 20px;
+    }
+
+    footer {
+      padding: 0 0 52px;
+    }
+
+    .footer-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--accent-strong);
+    }
+
+    .mono {
+      font-family: "SF Mono", "Menlo", monospace;
+      font-size: 0.94em;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        width: min(calc(100% - 20px), var(--content-width));
+      }
+
+      .site-header .shell,
+      .footer-panel {
+        align-items: flex-start;
+      }
+
+      .hero,
+      .terms,
+      .footer-panel {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell">
+      <a class="brand" data-page-link="index.html" href="index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>MedicalCareMate</span>
+      </a>
+
+      <div class="nav-row">
+        <nav class="nav-links" aria-label="Primary">
+          <a data-page-link="index.html" data-i18n="navSupport" href="index.html">Support</a>
+          <a data-page-link="privacy.html" data-i18n="navPrivacy" href="privacy.html">Privacy</a>
+          <a data-page-link="terms.html" data-i18n="navTerms" href="terms.html">Terms</a>
+        </nav>
+
+        <div class="lang-switch" aria-label="Language switcher">
+          <button type="button" data-lang-button="en">English</button>
+          <button type="button" data-lang-button="zh-Hans">简体中文</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="language-panel" data-lang-panel="en">
+      <article class="hero">
+        <span class="eyebrow">Terms of Use</span>
+        <h1>Rules for using MedicalCareMate.</h1>
+        <p>
+          These Terms of Use govern access to and use of the MedicalCareMate application and the public website at
+          <a href="https://medicalcaremate-app.newtree.tech">medicalcaremate-app.newtree.tech</a>.
+        </p>
+        <div class="meta">
+          <span>Effective date: April 16, 2026</span>
+          <span>Support: <a href="mailto:support@medicalcaremate-app.newtree.tech">support@medicalcaremate-app.newtree.tech</a></span>
+        </div>
+      </article>
+
+      <article class="terms">
+        <section>
+          <h2>1. Acceptance</h2>
+          <p>By downloading, accessing, or using MedicalCareMate, you agree to these Terms of Use. If you do not agree, do not use the app or related public pages.</p>
+        </section>
+
+        <section>
+          <h2>2. Product purpose</h2>
+          <p>MedicalCareMate is designed as a workflow and record support tool. It is not a medical provider, not a diagnostic tool, and not an emergency service.</p>
+        </section>
+
+        <section>
+          <h2>3. Your responsibilities</h2>
+          <p>You are responsible for the accuracy, legality, and appropriateness of the information you enter, record, or manage through the app.</p>
+          <ul>
+            <li>Use the app only for lawful purposes</li>
+            <li>Do not upload or record information without required permission</li>
+            <li>Protect access to your device and local app data</li>
+            <li>Review exported or shared content before sending it elsewhere</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Recording and transcription features</h2>
+          <p>If you use recording or speech transcription features, you are responsible for obtaining any consent required by law or policy before capturing another person’s voice or personal information.</p>
+        </section>
+
+        <section>
+          <h2>5. Availability and changes</h2>
+          <p>We may update, suspend, or remove features at any time. We do not guarantee uninterrupted availability, compatibility with every device, or error-free operation.</p>
+        </section>
+
+        <section>
+          <h2>6. No medical advice</h2>
+          <p>Information shown, recorded, or organized in MedicalCareMate is provided for workflow support only. It does not replace professional medical judgment, diagnosis, treatment, or emergency care.</p>
+        </section>
+
+        <section>
+          <h2>7. Disclaimer and limitation</h2>
+          <p>To the maximum extent permitted by law, MedicalCareMate is provided on an “as is” and “as available” basis without warranties of any kind. We are not liable for indirect, incidental, special, consequential, or data-related losses arising from use of the app.</p>
+        </section>
+
+        <section>
+          <h2>8. Termination</h2>
+          <p>We may restrict or terminate access if the app is used in a way that violates these terms, creates abuse risk, or creates legal or operational harm.</p>
+        </section>
+
+        <section>
+          <h2>9. Contact</h2>
+          <p>Questions about these terms may be sent to <a href="mailto:support@medicalcaremate-app.newtree.tech">support@medicalcaremate-app.newtree.tech</a>.</p>
+        </section>
+      </article>
+    </section>
+
+    <section class="language-panel" data-lang-panel="zh-Hans">
+      <article class="hero">
+        <span class="eyebrow">使用条款</span>
+        <h1>使用 MedicalCareMate 的规则说明。</h1>
+        <p>
+          本使用条款适用于 MedicalCareMate 应用及部署在
+          <a href="https://medicalcaremate-app.newtree.tech">medicalcaremate-app.newtree.tech</a> 的公开网站页面。
+        </p>
+        <div class="meta">
+          <span>生效日期：2026 年 4 月 16 日</span>
+          <span>支持邮箱：<a href="mailto:support@medicalcaremate-app.newtree.tech">support@medicalcaremate-app.newtree.tech</a></span>
+        </div>
+      </article>
+
+      <article class="terms">
+        <section>
+          <h2>1. 接受条款</h2>
+          <p>当你下载、访问或使用 MedicalCareMate 时，即表示你同意本使用条款。如果你不同意，请不要使用该应用及相关公开页面。</p>
+        </section>
+
+        <section>
+          <h2>2. 产品定位</h2>
+          <p>MedicalCareMate 是流程与记录辅助工具，不是医疗服务提供者，不是诊断工具，也不是紧急救助服务。</p>
+        </section>
+
+        <section>
+          <h2>3. 你的责任</h2>
+          <p>你需要对通过应用输入、录制或管理的信息的准确性、合法性与适当性负责。</p>
+          <ul>
+            <li>仅将应用用于合法目的</li>
+            <li>未取得必要许可前，不要上传或录制相关信息</li>
+            <li>自行保护设备及本地应用数据的访问安全</li>
+            <li>在导出或分享前，先检查内容是否适合继续传播</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. 录音与转写功能</h2>
+          <p>如果你使用录音或语音转写功能，你需要自行确保在采集他人声音或个人信息前，已经取得适用法律或规则要求的同意。</p>
+        </section>
+
+        <section>
+          <h2>5. 可用性与变更</h2>
+          <p>我们可以在任何时间更新、暂停或移除功能。不保证服务持续可用、适配所有设备，或不存在错误。</p>
+        </section>
+
+        <section>
+          <h2>6. 不构成医疗建议</h2>
+          <p>MedicalCareMate 中展示、记录或整理的信息，仅用于流程支持，不替代专业医疗判断、诊断、治疗或紧急医疗服务。</p>
+        </section>
+
+        <section>
+          <h2>7. 免责声明与责任限制</h2>
+          <p>在法律允许的最大范围内，MedicalCareMate 按“现状”和“可用”基础提供，不附带任何形式的保证。对于因使用应用产生的间接、附带、特殊、后果性或数据相关损失，我们不承担责任。</p>
+        </section>
+
+        <section>
+          <h2>8. 终止</h2>
+          <p>如果应用被用于违反本条款、带来滥用风险，或造成法律及运营损害的情形，我们可以限制或终止访问。</p>
+        </section>
+
+        <section>
+          <h2>9. 联系方式</h2>
+          <p>如对本条款有疑问，请联系 <a href="mailto:support@medicalcaremate-app.newtree.tech">support@medicalcaremate-app.newtree.tech</a>。</p>
+        </section>
+      </article>
+    </section>
+  </main>
+
+  <footer class="shell">
+    <div class="footer-panel">
+      <div>
+        <strong>MedicalCareMate</strong>
+        <p><span data-i18n="footerSupportLabel">Support email:</span> <a class="mono" href="mailto:support@medicalcaremate-app.newtree.tech">support@medicalcaremate-app.newtree.tech</a></p>
+      </div>
+
+      <div class="footer-links">
+        <a data-page-link="index.html" data-i18n="navSupport" href="index.html">Support</a>
+        <a data-page-link="privacy.html" data-i18n="navPrivacy" href="privacy.html">Privacy</a>
+        <a data-page-link="terms.html" data-i18n="navTerms" href="terms.html">Terms</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var supported = ["en", "zh-Hans"];
+      var pageTitles = {
+        "en": "MedicalCareMate Terms of Use",
+        "zh-Hans": "MedicalCareMate 使用条款"
+      };
+      var translations = {
+        "en": {
+          navSupport: "Support",
+          navPrivacy: "Privacy",
+          navTerms: "Terms",
+          footerSupportLabel: "Support email:"
+        },
+        "zh-Hans": {
+          navSupport: "支持",
+          navPrivacy: "隐私",
+          navTerms: "条款",
+          footerSupportLabel: "支持邮箱："
+        }
+      };
+      var params = new URLSearchParams(window.location.search);
+      var browserLang = navigator.language && navigator.language.toLowerCase().startsWith("zh") ? "zh-Hans" : "en";
+      var current = params.get("lang") || localStorage.getItem("medicalcaremate.lang") || browserLang;
+
+      if (supported.indexOf(current) === -1) {
+        current = "en";
+      }
+
+      function updateLinks(lang) {
+        document.querySelectorAll("[data-page-link]").forEach(function (link) {
+          var page = link.getAttribute("data-page-link");
+          link.setAttribute("href", page + "?lang=" + encodeURIComponent(lang));
+        });
+      }
+
+      function applyLanguage(lang) {
+        var dictionary = translations[lang];
+        document.documentElement.lang = lang === "zh-Hans" ? "zh-CN" : "en";
+        document.title = pageTitles[lang];
+        document.querySelectorAll("[data-lang-panel]").forEach(function (panel) {
+          panel.classList.toggle("is-active", panel.getAttribute("data-lang-panel") === lang);
+        });
+        document.querySelectorAll("[data-lang-button]").forEach(function (button) {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-lang-button") === lang));
+        });
+        document.querySelectorAll("[data-i18n]").forEach(function (node) {
+          var key = node.getAttribute("data-i18n");
+          if (dictionary[key]) {
+            node.textContent = dictionary[key];
+          }
+        });
+        params.set("lang", lang);
+        history.replaceState({}, "", window.location.pathname + "?" + params.toString());
+        localStorage.setItem("medicalcaremate.lang", lang);
+        updateLinks(lang);
+      }
+
+      document.querySelectorAll("[data-lang-button]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          applyLanguage(button.getAttribute("data-lang-button"));
+        });
+      });
+
+      applyLanguage(current);
+    }());
+  </script>
+</body>
+</html>
